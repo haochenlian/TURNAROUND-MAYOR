@@ -1,11 +1,11 @@
-[README.md](https://github.com/user-attachments/files/30108559/README.md)
+[README.md](https://github.com/user-attachments/files/30211267/README.md)
 # Turnaround Mayor
 
 Turnaround Mayor is a civic budget simulation project. It helps users explore a simple question: **How could today’s budget choices affect a city over the next five years?**
 
 The project uses public data from Scranton, Pennsylvania as a reference. Users manage Ashford, a fictional city, so the application can explain difficult city-budget choices without claiming to predict Scranton’s real future.
 
-> **Current milestone:** The responsive homepage, project explanation, interactive budget preview, and account registration/sign-in are working. The complete five-year simulation and Historical Backtest are the next major development stages.
+> **Current milestone:** Future Scenario is fully playable — a deterministic five-year simulation engine (12 passing unit tests) drives a year-by-year, animated budget run. The homepage, methodology section, and account system are complete. The Historical Backtest is the next major development stage.
 
 ## The problem
 
@@ -19,9 +19,13 @@ Turnaround Mayor turns those tradeoffs into an understandable web experience. It
 
 ## Two planned modes
 
-### Future Scenario
+### Future Scenario (playable now)
 
-The user starts with a fictional city informed by recent Scranton public data, divides a shared budget among six departments, selects an economic condition, and reviews possible results over five years.
+The user takes office in fictional Ashford, selects an economic condition, and plays five fiscal years **one year at a time**: place 18 coins across six departments, pass the budget (no undo, like a real budget), read that year's city report, then plan the next year with a wallet that grew or shrank based on the results. A run ends with one of four outcomes, from City Revival to State Takeover.
+
+All numbers come from one deterministic Python engine (`server/engine/`) whose constants mirror the documented game bible. Same choices always produce the same result — there is no hidden randomness.
+
+Planned next (from faculty review): choosing the economic condition each year instead of once per run, and a fully disclosed event deck drawn by the user, with every event based on a documented episode from Scranton's real record.
 
 This mode is a teaching scenario. It is not an official forecast for Scranton or any other real city.
 
@@ -36,8 +40,8 @@ The comparison will show the model’s error and limits. It will not treat every
 - A clear introduction to the business problem and the two project modes
 - Scranton reference data and links to public sources
 - Six fictional budget departments and their different funding behaviors
-- A simplified 18-coin budget preview, where 1 coin represents $1 million of Ashford’s fictional budget
-- A preview of the planned outcome report: population and tax base, revenue and budget, debt and fixed costs, department results, and repair risk
+- The playable Future Scenario: an 18-coin budget (1 coin = $1 million of Ashford’s fictional budget), year-by-year animated reports, and four endings
+- The five-part yearly city report: population and tax base, revenue and budget, debt and fixed costs, department results, and repair risk
 - A transparent methodology section showing the general rule and research source behind each department
 - Plain-language definitions for important budget terms
 - Registration, sign-in, sign-out, and saved login sessions
@@ -58,15 +62,20 @@ No external API key is required for the current version. The present website and
 turnaround-mayor/
 ├── client/                 # React and Vite frontend
 │   └── src/
-│       ├── App.jsx         # Pages, content, and interactions
-│       ├── api.js          # Calls to the Flask API
-│       └── styles.css      # Responsive visual design
+│       ├── App.jsx             # Pages, content, and interactions
+│       ├── FutureScenario.jsx  # The playable 5-year run (render only, no formulas)
+│       ├── departments.js      # Shared department metadata
+│       ├── api.js              # Calls to the Flask API
+│       └── styles.css          # Responsive visual design
 ├── server/                 # Flask backend
-│   ├── app.py              # Application setup and API routes
+│   ├── app.py              # Application setup and API routes (incl. /api/simulate)
 │   ├── auth.py             # Register, login, and current-user routes
 │   ├── models.py           # Database models
 │   ├── config.py           # Database and JWT configuration
-│   └── engine/             # Simulation engine workspace
+│   └── engine/             # Deterministic simulation engine
+│       ├── rules.py        # Every constant, mirroring the game bible
+│       ├── simulate.py     # Pure yearly settlement function
+│       └── test_engine.py  # Unit tests (python -m unittest engine.test_engine)
 ├── scripts/
 │   └── start-dev.sh        # Starts the backend and frontend
 └── docs/                   # Project rules, research notes, and schedule
@@ -160,13 +169,14 @@ Additional research references are shown inside the homepage methodology section
 
 ## Development roadmap
 
-1. Finish the deterministic five-year simulation engine.
-2. Connect all six department choices to annual city outcomes.
-3. Build the complete Future Scenario report.
-4. Clean and normalize a five-year Scranton historical dataset.
-5. Build the Historical Backtest and model-versus-actual comparison.
-6. Add saved scenarios and basic administrator data management.
-7. Test the model, document its limits, and prepare the production deployment.
+1. ~~Finish the deterministic five-year simulation engine.~~ ✅
+2. ~~Connect all six department choices to annual city outcomes.~~ ✅
+3. ~~Build the complete Future Scenario report.~~ ✅
+4. Per-year economic conditions and a disclosed, user-drawn event deck based on Scranton's documented record.
+5. Clean and normalize a five-year Scranton historical dataset.
+6. Build the Historical Backtest and model-versus-actual comparison (direction hit rate plus honest error).
+7. Add saved scenarios and basic administrator data management.
+8. Test the model, document its limits, and prepare the production deployment.
 
 ## Project information
 
