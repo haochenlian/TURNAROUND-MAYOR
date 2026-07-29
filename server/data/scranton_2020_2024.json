@@ -1,0 +1,183 @@
+{
+  "datasetVersion": "scranton-2020-2024-v1",
+  "verifiedAt": "2026-07-29",
+  "units": {
+    "population": "people",
+    "revenue": "millions of nominal U.S. dollars",
+    "debt": "millions of nominal U.S. dollars",
+    "fixedCosts": "millions of nominal U.S. dollars",
+    "backlog": "millions of nominal U.S. dollars",
+    "interestRate": "decimal rate"
+  },
+  "method": [
+    "Only population and General Fund revenue are validation metrics because those values have a consistent published value for every year.",
+    "The 2019 audited General Fund revenue is the starting revenue for the direction comparison.",
+    "The debt, fixed-cost, backlog, interest-rate, and service-score inputs are transparent model calibration values. They are not presented as audited Scranton facts.",
+    "Public Safety, Public Works, and Parks allocations are simplified from the relative emphasis visible in Scranton General Fund spending. Transit, Housing, and Education are fixed proxies because Scranton does not control all six modeled departments through one General Fund.",
+    "Economic conditions and event cards follow the documented chronology: the 2020 public-health shock, 2021 federal rescue funding, 2022 recovery, 2023 flooding, and the later credit improvement."
+  ],
+  "sources": [
+    {
+      "label": "City of Scranton 2019 Financial Statements",
+      "url": "https://scrantonpa.gov/download/2019-financial-statements/",
+      "pdfPage": 79,
+      "usedFor": "2019 General Fund actual revenue starting value"
+    },
+    {
+      "label": "City of Scranton 2020 Financial Statements",
+      "url": "https://scrantonpa.gov/wp-content/uploads/2025/11/2020financial-statements.pdf",
+      "pdfPage": 77,
+      "usedFor": "2020 General Fund actual revenue, expenditures, and ending fund balance"
+    },
+    {
+      "label": "City of Scranton 2021 Financial Statements",
+      "url": "https://scrantonpa.gov/wp-content/uploads/2025/11/2021Financial-Statement.pdf",
+      "pdfPage": 78,
+      "usedFor": "2021 General Fund actual revenue, expenditures, and ending fund balance"
+    },
+    {
+      "label": "City of Scranton 2022 Financial Statements",
+      "url": "https://scrantonpa.gov/wp-content/uploads/2023/12/Final-Report-and-Financial-Statements-2022.pdf",
+      "pdfPage": 82,
+      "usedFor": "2022 General Fund actual revenue, expenditures, and ending fund balance"
+    },
+    {
+      "label": "City of Scranton 2023 Financial Statements",
+      "url": "https://www.scrantonpa.gov/docs/auditreport/2023%20Financial%20Statement.pdf",
+      "pdfPage": 80,
+      "usedFor": "2023 General Fund actual revenue, expenditures, and ending fund balance"
+    },
+    {
+      "label": "City of Scranton 2024 Financial Statements",
+      "url": "https://scrantonpa.gov/wp-content/uploads/2025/10/Final-Financial-Statements-2.pdf",
+      "pdfPage": 83,
+      "usedFor": "2024 General Fund actual revenue, expenditures, and ending fund balance"
+    },
+    {
+      "label": "U.S. Census Bureau 2020-2024 Subcounty Population Estimates",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/cities/totals/sub-est2024_42.csv",
+      "usedFor": "Scranton annual population estimates"
+    }
+  ],
+  "referenceOnly": [
+    {
+      "year": 2019,
+      "generalFundRevenue": 86.829756,
+      "generalFundExpenditures": 87.212379,
+      "endingFundBalance": 11.565409
+    },
+    {
+      "year": 2020,
+      "generalFundRevenue": 84.343089,
+      "generalFundExpenditures": 88.593077,
+      "endingFundBalance": 13.895674
+    },
+    {
+      "year": 2021,
+      "generalFundRevenue": 96.678846,
+      "generalFundExpenditures": 94.173842,
+      "endingFundBalance": 22.12022
+    },
+    {
+      "year": 2022,
+      "generalFundRevenue": 101.432341,
+      "generalFundExpenditures": 98.194613,
+      "endingFundBalance": 25.638648
+    },
+    {
+      "year": 2023,
+      "generalFundRevenue": 107.9156,
+      "generalFundExpenditures": 104.008991,
+      "endingFundBalance": 40.277813
+    },
+    {
+      "year": 2024,
+      "generalFundRevenue": 109.942255,
+      "generalFundExpenditures": 117.569009,
+      "endingFundBalance": 27.191631
+    }
+  ],
+  "payload": {
+    "name": "Scranton published-data validation, 2020-2024",
+    "city": "Scranton, Pennsylvania",
+    "startYear": 2020,
+    "endYear": 2024,
+    "sourceUrl": "https://scrantonpa.gov/download-category/audits/",
+    "sourceNotes": "Population comes from the U.S. Census Bureau 2020-2024 subcounty estimates. Revenue comes from the City of Scranton's audited General Fund budget-to-actual schedules for 2019-2024. Only population and revenue are scored. Debt, fixed costs, backlog, interest, service scores, six-department allocations, conditions, and event mappings are documented model inputs or proxies, not audited Scranton measurements.",
+    "initialState": {
+      "population": 76340,
+      "revenue": 86.829756,
+      "debt": 140.0,
+      "fixedCosts": 57.629756,
+      "backlog": 15.0,
+      "interestRate": 0.08,
+      "scores": {
+        "safety": 52,
+        "transit": 52,
+        "works": 52,
+        "parks": 52,
+        "housing": 52,
+        "education": 52
+      }
+    },
+    "historicalInputs": [
+      {
+        "condition": "slowdown",
+        "allocation": [8, 2, 3, 1, 2, 2],
+        "eventId": "pandemic_shock",
+        "eventChoice": null
+      },
+      {
+        "condition": "growth",
+        "allocation": [6, 2, 1, 0, 2, 2],
+        "eventId": "federal_rescue",
+        "eventChoice": "infrastructure"
+      },
+      {
+        "condition": "growth",
+        "allocation": [8, 2, 4, 1, 2, 2],
+        "eventId": null,
+        "eventChoice": null
+      },
+      {
+        "condition": "climate",
+        "allocation": [8, 2, 4, 2, 2, 2],
+        "eventId": "flash_flood",
+        "eventChoice": null
+      },
+      {
+        "condition": "inflation",
+        "allocation": [8, 2, 4, 2, 2, 2],
+        "eventId": "credit_upgrade",
+        "eventChoice": null
+      }
+    ],
+    "actualOutcomes": [
+      {
+        "yearNumber": 1,
+        "population": 76180,
+        "revenue": 84.343089
+      },
+      {
+        "yearNumber": 2,
+        "population": 76181,
+        "revenue": 96.678846
+      },
+      {
+        "yearNumber": 3,
+        "population": 75895,
+        "revenue": 101.432341
+      },
+      {
+        "yearNumber": 4,
+        "population": 75940,
+        "revenue": 107.9156
+      },
+      {
+        "yearNumber": 5,
+        "population": 75905,
+        "revenue": 109.942255
+      }
+    ]
+  }
+}
