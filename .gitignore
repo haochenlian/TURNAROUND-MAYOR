@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.env
+*.db
+instance/
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# OS / editor
+.DS_Store
+.vscode/
+*.log
+
+# Local build and document-working files
+.codex_tmp/
+.docx-render/
+.docx-render-*/
+~$*
+
+# Raw research downloads. The Scranton audit PDFs live here (about 33 MB).
+# Their numbers are already extracted into server/data/scranton_2020_2024.json,
+# which records the URL and page number of every figure — so the repository
+# stays small and the sourcing stays checkable.
+tmp/

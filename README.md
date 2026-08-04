@@ -1,11 +1,13 @@
-[README.md](https://github.com/user-attachments/files/30211267/README.md)
 # Turnaround Mayor
 
 Turnaround Mayor is a civic budget simulation project. It helps users explore a simple question: **How could today’s budget choices affect a city over the next five years?**
 
 The project uses public data from Scranton, Pennsylvania as a reference. Users manage Ashford, a fictional city, so the application can explain difficult city-budget choices without claiming to predict Scranton’s real future.
 
-> **Current milestone:** Future Scenario is fully playable — a deterministic five-year simulation engine (12 passing unit tests) drives a year-by-year, animated budget run. The homepage, methodology section, and account system are complete. The Historical Backtest is the next major development stage.
+> **Current milestone:** Milestone 2 backend is complete. The project has 29
+> REST API endpoints, 10 integrated database tables, a playable five-year
+> engine, saved runs, administrator functions, and a Scranton 2020–2024
+> Historical Backtest. The current automated suite contains 93 passing tests.
 
 ## The problem
 
@@ -23,24 +25,29 @@ Turnaround Mayor turns those tradeoffs into an understandable web experience. It
 
 The user takes office in fictional Ashford, selects an economic condition, and plays five fiscal years **one year at a time**: place 18 coins across six departments, pass the budget (no undo, like a real budget), read that year's city report, then plan the next year with a wallet that grew or shrank based on the results. A run ends with one of four outcomes, from City Revival to State Takeover.
 
-All numbers come from one deterministic Python engine (`server/engine/`) whose constants mirror the documented game bible. Same choices always produce the same result — there is no hidden randomness.
-
-Planned next (from faculty review): choosing the economic condition each year instead of once per run, and a fully disclosed event deck drawn by the user, with every event based on a documented episode from Scranton's real record.
+All numbers come from one deterministic Python engine (`server/engine/`) whose
+constants mirror the documented game bible. The user chooses an economic
+condition each year and draws from a fully disclosed event deck. Given the
+same rule version and inputs, the same run can be reproduced.
 
 This mode is a teaching scenario. It is not an official forecast for Scranton or any other real city.
 
-### Historical Backtest
+### Historical Backtest (backend complete)
 
 The user starts from a documented Scranton year. The application runs the same model with recorded historical conditions, then compares the model’s results with published results from five years later.
 
-The comparison will show the model’s error and limits. It will not treat every historical change as the result of the city budget.
+The verified 2020–2024 window compares modeled and published population and
+General Fund revenue. It reports direction accuracy, mean absolute percentage
+error, and coverage. It does not treat every historical change as the result
+of the city budget.
 
 ## What the current homepage includes
 
 - A clear introduction to the business problem and the two project modes
 - Scranton reference data and links to public sources
 - Six fictional budget departments and their different funding behaviors
-- The playable Future Scenario: an 18-coin budget (1 coin = $1 million of Ashford’s fictional budget), year-by-year animated reports, and four endings
+- The playable Future Scenario: an 18-coin budget where 1 coin represents $1
+  million of Ashford's fictional discretionary budget
 - The five-part yearly city report: population and tax base, revenue and budget, debt and fixed costs, department results, and repair risk
 - A transparent methodology section showing the general rule and research source behind each department
 - Plain-language definitions for important budget terms
@@ -51,10 +58,12 @@ The comparison will show the model’s error and limits. It will not treat every
 - **Frontend:** React 18, Vite, and Phosphor Icons
 - **Backend:** Python, Flask, Flask-JWT-Extended, and Flask-SQLAlchemy
 - **Local database:** SQLite
-- **Planned production database:** PostgreSQL through `DATABASE_URL`
+- **Production-ready database option:** PostgreSQL through `DATABASE_URL`
 - **Authentication:** JWT access tokens and hashed passwords
 
-No external API key is required for the current version. The present website and account system run locally without OpenAI or another paid service.
+No external API key is required. The optional explanation layer can use an
+OpenAI key stored only on the server, but it has tested written fallback
+answers and works without the key.
 
 ## Project structure
 
@@ -70,15 +79,19 @@ turnaround-mayor/
 ├── server/                 # Flask backend
 │   ├── app.py              # Application setup and API routes (incl. /api/simulate)
 │   ├── auth.py             # Register, login, and current-user routes
-│   ├── models.py           # Database models
+│   ├── runs.py             # Saved Future Scenario routes
+│   ├── backtests.py        # Historical windows and validation routes
+│   ├── admin.py            # Rule, event, and analytics routes
+│   ├── models.py           # 10 SQLAlchemy database tables
 │   ├── config.py           # Database and JWT configuration
+│   ├── data/
+│   │   └── scranton_2020_2024.json
 │   └── engine/             # Deterministic simulation engine
 │       ├── rules.py        # Every constant, mirroring the game bible
 │       ├── simulate.py     # Pure yearly settlement function
 │       └── test_engine.py  # Unit tests (python -m unittest engine.test_engine)
-├── scripts/
-│   └── start-dev.sh        # Starts the backend and frontend
-└── docs/                   # Project rules, research notes, and schedule
+├── scripts/                # Start, import, test, API-doc, and demo scripts
+└── docs/                   # API, database, test, data, and video documentation
 ```
 
 ## Run the project locally
@@ -142,6 +155,28 @@ POST /api/auth/login
 GET  /api/auth/me
 ```
 
+## Milestone 2 backend deliverables
+
+- [API specification with sample JSON](docs/API_SPECIFICATION.md)
+- [Database design and ER diagram](docs/DATABASE_DESIGN.md)
+- [Implemented API test cases](docs/API_TEST_CASES.md)
+- [Latest generated test results](docs/API_TEST_RESULTS.md)
+- [Scranton backtest data and sources](docs/SCRANTON_BACKTEST_DATA.md)
+- [Postman collection](docs/Turnaround-Mayor.postman_collection.json)
+- [6–10 minute recording script](docs/录屏稿-Milestone2.md)
+
+Run all 93 tests and regenerate the result document:
+
+```bash
+server/venv/bin/python scripts/run_tests_and_report.py
+```
+
+Show REST calls followed by direct database evidence:
+
+```bash
+server/venv/bin/python scripts/demo_db_evidence.py
+```
+
 ## Environment variables
 
 The project works locally without an `.env` file. Production should set stronger values:
@@ -157,7 +192,10 @@ Do not commit real passwords, database URLs, secret keys, or `.env` files.
 
 Scranton is the project’s single reference city, and Ashford is fictional. Scranton’s public records provide context for both project modes, but Ashford’s six departments and 18-coin wallet are simplified teaching choices rather than Scranton’s real legal structure or discretionary budget.
 
-Research supports the **direction, timing, or general shape** of each rule. It does not prove that one fictional coin causes an exact result. The planned Historical Backtest will be used to measure how closely the complete model matches published outcomes and to show where it does not match.
+Research supports the **direction, timing, or general shape** of each rule. It
+does not prove that one fictional coin causes an exact result. The Historical
+Backtest measures how closely the model matches published population and
+General Fund revenue and reports where it does not match.
 
 Main public references:
 
@@ -172,11 +210,11 @@ Additional research references are shown inside the homepage methodology section
 1. ~~Finish the deterministic five-year simulation engine.~~ ✅
 2. ~~Connect all six department choices to annual city outcomes.~~ ✅
 3. ~~Build the complete Future Scenario report.~~ ✅
-4. Per-year economic conditions and a disclosed, user-drawn event deck based on Scranton's documented record.
-5. Clean and normalize a five-year Scranton historical dataset.
-6. Build the Historical Backtest and model-versus-actual comparison (direction hit rate plus honest error).
-7. Add saved scenarios and basic administrator data management.
-8. Test the model, document its limits, and prepare the production deployment.
+4. ~~Add per-year economic conditions and a disclosed event deck.~~ ✅
+5. ~~Clean and normalize a five-year Scranton historical dataset.~~ ✅
+6. ~~Build the Historical Backtest backend and accuracy comparison.~~ ✅
+7. ~~Add saved scenarios and administrator APIs.~~ ✅
+8. Complete the Historical Backtest frontend and prepare deployment.
 
 ## Project information
 
